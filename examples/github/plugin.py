@@ -30,7 +30,9 @@ class GitHubPluginError(RuntimeError):
 
 
 def _validate_repo(value: str) -> str:
-    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", value):
+    parts = value.split("/")
+    valid_part = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9_.-]{0,98}[A-Za-z0-9])?")
+    if len(parts) != 2 or any(not valid_part.fullmatch(part) for part in parts):
         raise GitHubPluginError("Repository must look like OWNER/REPO.")
     return value
 
