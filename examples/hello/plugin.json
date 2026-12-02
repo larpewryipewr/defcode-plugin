@@ -1,0 +1,7 @@
+{
+  "name": "hello",
+  "version": "1.0.0",
+  "description": "Adds a greeting command to DefCode",
+  "api_version": 1,
+  "entrypoint": "plugin.py"
+}

@@ -1,3 +1,27 @@
 # DefCode Plugins
 
-Plugin specification and starter plugins for DefCode. Initial implementation is being added in the next commit.
+Репозиторий официальной спецификации и стартовых примеров для системы расширений DefCode.
+
+- Главная программа: https://github.com/larpewryipewr/defcode
+- Версия API плагинов: 1
+- Формат модуля: локальная папка с plugin.json и Python entrypoint
+
+## Быстрый старт
+
+Скопируй или клонируй папку нужного примера на свой компьютер, затем укажи её путь:
+
+~~~bash
+defcode plugins install ./examples/hello
+defcode plugins list
+defcode plugins enable hello
+~~~
+
+DefCode попросит явно подтвердить включение. Отключение:
+
+~~~bash
+defcode plugins disable hello
+~~~
+
+## Важно о безопасности
+
+Плагины — это произвольный Python-код. Они исполняются с правами текущего пользователя, не изолированы в песочнице и могут читать файлы или обращаться к сети. Проверяй весь код и зависимости до установки и включения. Поле API version обеспечивает совместимость интерфейса, а не безопасность.
